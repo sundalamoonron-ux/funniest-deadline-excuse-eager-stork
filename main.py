@@ -29,6 +29,8 @@ def validate(text: str) -> None:
         raise ValueError(f"excuse is {len(text)} chars, gate is 1-120")
     if "\n" in text or "\r" in text:
         raise ValueError("excuse must be a single line")
+    if any(ord(ch) < 0x20 for ch in text):
+        raise ValueError("excuse must not contain ASCII control characters")
     if text != text.strip():
         raise ValueError("excuse must not have leading/trailing whitespace")
 
@@ -51,6 +53,7 @@ def main() -> int:
     if written != text:
         print("error: entry.txt does not match the excuse", file=sys.stderr)
         return 1
+    print(f"wrote {len(text)} characters to {path}")
     return 0
 
 if __name__ == "__main__":
